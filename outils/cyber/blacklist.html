@@ -113,7 +113,7 @@
   function setVal(id, v) { $(id).value = v || ""; }
   function appendLog(s){
     const t = $("log");
-    t.value = (t.value  (t.value + "\n") : "") + s;
+    t.value = (t.value ? (t.value + "\n") : "") + s;
     t.scrollTop = t.scrollHeight;
   }
 
@@ -161,10 +161,10 @@
 
   function dohUrl(provider, name, type){
     if (provider === "cloudflare"){
-      return "https://cloudflare-dns.com/dns-queryname=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+      return "https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
     }
     // google
-    return "https://dns.google/resolvename=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+    return "https://dns.google/resolve?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
   }
 
   async function dohQuery(provider, name, type, timeoutMs){
@@ -226,7 +226,7 @@
       appendLog(`[A] ${bl.label} -> ${q}`);
       aJ = await dohQuery(provider, q, "A", 3500);
     }catch(e){
-      const msg = (e && e.name === "AbortError") ? "TIMEOUT" : ((e && e.message)  e.message : String(e));
+      const msg = (e && e.name === "AbortError") ? "TIMEOUT" : ((e && e.message) ? e.message : String(e));
       appendLog(`  -> ERROR ${msg}`);
       return { bl, q, error: msg, verdict: "ERROR" };
     }
@@ -345,7 +345,7 @@
       appendLog(`  -> OK (${st})`);
       return true;
     }catch(e){
-      const msg = (e && e.name === "AbortError") ? "TIMEOUT" : ((e && e.message)  e.message : String(e));
+      const msg = (e && e.name === "AbortError") ? "TIMEOUT" : ((e && e.message) ? e.message : String(e));
       appendLog(`  -> FAIL (${msg})`);
       return false;
     }

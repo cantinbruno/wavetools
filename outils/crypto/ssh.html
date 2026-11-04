@@ -203,7 +203,7 @@
           strFieldBytes(raw)
         );
         const b64 = b64FromBytes(blob);
-        return "ssh-ed25519 " + b64 + (comment  (" " + comment) : "");
+        return "ssh-ed25519 " + b64 + (comment ? (" " + comment) : "");
       }
 
       if(type.startsWith("rsa")){
@@ -217,7 +217,7 @@
           mpint(nBytes)
         );
         const b64 = b64FromBytes(blob);
-        return "ssh-rsa " + b64 + (comment  (" " + comment) : "");
+        return "ssh-rsa " + b64 + (comment ? (" " + comment) : "");
       }
 
       throw new Error("Type inconnu");
@@ -250,7 +250,7 @@
         if(t === "ed25519"){
           algo = { name: "Ed25519" };
         }else{
-          const bits = t === "rsa2048" ? 2048 : (t === "rsa3072"  3072 : 4096);
+          const bits = t === "rsa2048" ? 2048 : (t === "rsa3072" ? 3072 : 4096);
           algo = {
             name: "RSASSA-PKCS1-v1_5",
             modulusLength: bits,

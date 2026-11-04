@@ -110,9 +110,9 @@
 
   function dohUrl(provider, name, type){
     if (provider === "cloudflare"){
-      return "https://cloudflare-dns.com/dns-queryname=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+      return "https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
     }
-    return "https://dns.google/resolvename=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+    return "https://dns.google/resolve?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
   }
 
   async function dohQuery(provider, name, type, timeoutMs=3500){

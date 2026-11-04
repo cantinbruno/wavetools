@@ -105,7 +105,7 @@
   async function dohQuery(name, type, cd=false){
     // cd=Checking Disabled. Ici on laisse cd=false (validation côté résolveur si supportée),
     // mais l'API JSON ne garantit pas toujours le comportement. On s'en sert surtout pour lire les RR.
-    const url = "https://cloudflare-dns.com/dns-queryname=" + encodeURIComponent(name) +
+    const url = "https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) +
       "&type=" + encodeURIComponent(type) + (cd ? "&cd=1" : "");
     const r = await fetch(url, { headers: { "accept": "application/dns-json" }, cache: "no-store" });
     if (!r.ok) throw new Error("DoH indisponible (" + r.status + ").");
@@ -264,7 +264,7 @@
         dnskeys.forEach((k, i) => {
           const p = parseDNSKEY(k);
           if (p){
-            const role = p.isKSK ? "KSK" : (p.isZSK  "ZSK" : "KEY");
+            const role = p.isKSK ? "KSK" : (p.isZSK ? "ZSK" : "KEY");
             lines.push(`#${i+1}: flags=${p.flags} (${role}) alg=${p.alg} proto=${p.proto} key.len=${p.key.length}`);
           } else {
             lines.push("- " + k);

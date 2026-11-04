@@ -223,7 +223,7 @@
 
   function flattenObject(obj, prefix="", out={}){
     for (const [k, v] of Object.entries(obj || {})){
-      const key = prefix  (prefix + "." + k) : k;
+      const key = prefix ? (prefix + "." + k) : k;
       if (isPlainObject(v)){
         flattenObject(v, key, out);
       } else {

@@ -158,7 +158,7 @@
 
     // DNS over HTTPS via Google (compatible GitHub Pages)
     async function dohQuery(name, type){
-      const url = `https://dns.google/resolvename=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`;
+      const url = `https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`;
       const res = await fetch(url, { cache:"no-store" });
       if(!res.ok) throw new Error("DNS query failed");
       return res.json();

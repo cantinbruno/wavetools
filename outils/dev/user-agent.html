@@ -218,10 +218,10 @@
       "platform": n.platform || "",
       "languages": (n.languages || []).join(", "),
       "cookieEnabled": String(!!n.cookieEnabled),
-      "doNotTrack": (n.doNotTrack - "—") + "",
-      "hardwareConcurrency": (n.hardwareConcurrency - "—") + "",
-      "deviceMemory(approx)": (n.deviceMemory - "—") + "",
-      "maxTouchPoints": (n.maxTouchPoints - "—") + ""
+      "doNotTrack": n.doNotTrack ?? "—",
+      "hardwareConcurrency": n.hardwareConcurrency ?? "—",
+      "deviceMemory(approx)": n.deviceMemory ?? "—",
+      "maxTouchPoints": n.maxTouchPoints ?? "—"
     };
   }
 
@@ -243,7 +243,7 @@
 
     // Infos "client hints" si dispo
     const ch = (navigator.userAgentData && navigator.userAgentData.brands)
-       navigator.userAgentData.brands.map(b => `${b.brand} ${b.version}`).join(" | ")
+      ? navigator.userAgentData.brands.map(b => `${b.brand} ${b.version}`).join(" | ")
       : "";
 
     let out = "";

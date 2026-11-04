@@ -140,7 +140,7 @@ async function geoIP(){
 
     if(data.latitude && data.longitude){
       $("mapFrame").src =
-        `https://maps.google.com/mapsq=${data.latitude},${data.longitude}&z=10&output=embed`;
+        `https://maps.google.com/maps?q=${data.latitude},${data.longitude}&z=10&output=embed`;
       $("mapFrame").style.display = "block";
       $("mapStatus").textContent = "";
     }else{

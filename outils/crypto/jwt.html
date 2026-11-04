@@ -144,8 +144,8 @@ function set(v,id){$(id).textContent=v||"—";}
 
 function show(){
 let v=$("action").value;
-$("gen").style.display=v==="gen""block":"none";
-$("dec").style.display=v==="dec""block":"none";
+  $("gen").style.display=v==="gen"?"block":"none";
+  $("dec").style.display=v==="dec"?"block":"none";
 }
 $("action").onchange=show;
 show();

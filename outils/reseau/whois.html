@@ -129,7 +129,7 @@ const $ = (id) => document.getElementById(id);
     }
 
     function vcardGet(entity, key) {
-      const arr = entity.vcardArray.[1];
+      const arr = entity.vcardArray[1];
       if (!Array.isArray(arr)) return [];
       return arr.filter(x => x[0] === key).map(x => x[3]).filter(Boolean);
     }
@@ -190,7 +190,7 @@ const $ = (id) => document.getElementById(id);
 
       try {
         const rdapUrl = isIP(q)
-           `https://rdap.org/ip/${encodeURIComponent(q)}`
+          ? `https://rdap.org/ip/${encodeURIComponent(q)}`
           : `https://rdap.org/domain/${encodeURIComponent(q)}`;
 
         const res = await fetch(rdapUrl, { cache: "no-store" });
@@ -220,7 +220,7 @@ const $ = (id) => document.getElementById(id);
         );
 
         const nss = Array.isArray(data.nameservers)
-           data.nameservers.map(n => n.ldhName).filter(Boolean)
+          ? data.nameservers.map(n => n.ldhName).filter(Boolean)
           : [];
         setTxt("ns", nss.length ? nss.join(" | ") : "—");
 

@@ -134,7 +134,7 @@ const $ = id => document.getElementById(id);
 
 function show(mode){
 ["ip","bin","int","hex"].forEach(m=>{
-$("block-"+m).style.display = (m===mode"block":"none");
+$("block-"+m).style.display = (m===mode ? "block" : "none");
 });
 }
 $("mode").onchange = e => show(e.target.value);

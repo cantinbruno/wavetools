@@ -218,7 +218,7 @@ try{
 
 // Domaine EXACT demandé
 const url =
-"https://crt.sh/q="
+"https://crt.sh/?q="
 +encodeURIComponent(domain)
 +"&output=json";
 
@@ -251,10 +251,7 @@ let scannedNames = 0;
 
 for(const it of data){
 
-const nv =
-(it && it.name_value)
- String(it.name_value)
-:"";
+const nv = (it && it.name_value) ? String(it.name_value) : "";
 
 for(const line of nv.split("\n")){
 
@@ -306,9 +303,7 @@ setTxt("status","Erreur");
 
 setTxt(
 "note",
-typeof e==="string"
-e
-:"Impossible d'interroger crt.sh (CORS ou charge)."
+typeof e === "string" ? e : "Impossible d'interroger crt.sh (CORS ou charge)."
 );
 logLine("Erreur : "+(typeof e==="string" ? e : "impossible d'interroger crt.sh."));
 

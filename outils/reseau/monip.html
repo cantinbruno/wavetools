@@ -81,7 +81,7 @@ async function fetchIP() {
   } catch { document.getElementById("ipv4").textContent="Non dispo"; }
 
   try {
-    const v6 = await fetch("https://api64.ipify.org?format=json").then(r=>r.json());
+    const v6 = await fetch("https://api6.ipify.org?format=json").then(r=>r.json());
     document.getElementById("ipv6").textContent = v6.ip;
   } catch { document.getElementById("ipv6").textContent="Non dispo"; }
 }
